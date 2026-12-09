@@ -24,6 +24,30 @@
           "value": "紧端点给出所有测量数据共同允许的未知重叠的最强上下界。这个问题检验逐个三元组计算区间再取交集，能否纳入由同一族态实现全部给定重叠时的约束。"
         }
       },
+      "review": {
+        "boundary_cases": "At x+y=1 the lower definition returns zero, as prescribed by Equation (3). When m=3 there is a single common neighbor. Index distinctness and m≥3 give a nonempty finite neighbor set, and unit norms bound every feasible overlap in [0,1].",
+        "correspondence": {
+          "conclusion": "The target asserts for every such array that the largest triple lower endpoint equals the infimum of feasible overlaps and the smallest triple upper endpoint equals the supremum.",
+          "correspondence": "Fin m indexes labels. Finset equality excludes both orientations of the missing pair. Unit vectors and their squared inner-product norms model pure states and overlaps. The Lean definitions use sSup and sInf in the directions required by the interval intersection and the two exact endpoints.",
+          "definitions": "Equation (1) defines squared pure-state overlaps. Equations (2) and (3) give the three-state endpoints. The frozen text defines the feasible values by simultaneous realization and takes an intersection over all common neighbors.",
+          "hypotheses": "There are at least three labelled pure states. All distinct pairs except the one missing unordered pair have prescribed overlaps. At least one family of unit vectors in a common finite complex dimension realizes the given array.",
+          "reviewer": "site-review-vuoQHnEEo-fXwQF5IwwH7gJ4TFyCBsPdXvjJV2lGyhA",
+          "scope": "The frozen target concerns a connected graph with exactly one missing pair. All inputs to its sole inference are prescribed, so revisiting that edge produces the same interval. A failure in this subcase refutes universal optimality of the paper's procedure.",
+          "source_statement": "Section II.B, page 3 of arXiv:1902.11039v3 asks whether its interval propagation procedure is optimal. The frozen README formulates the case with exactly one unknown unordered pair."
+        },
+        "dependencies": "The frozen target imports Mathlib's PiL2 definitions. It states the endpoint claim directly. The proposed disproof imports Target and the fixed TrureTuring module, whose result has the negation of the same proposition after unfolding the corresponding definitions.",
+        "domains": "The array and overlaps are real, and the simultaneous realizations range over common finite complex Euclidean spaces with dimension varying across realizations. A finite family from any Hilbert space lies in its finite-dimensional span, which preserves its inner products.",
+        "evidence": {
+          "audit_sha256": "85c1672d2237d5050a21a0f396cdd4aa86541afc9c774d423e7ea4e7365d1585",
+          "owner_pull_request": 1,
+          "proposal_sha256": "ee92792d6f64acdeaceff5ec2a9983daaf3f5aa7acb7a26c69b58c2f12a89c9f"
+        },
+        "nonvacuity": "The proposition expressly requires a feasible value. The fixed upstream four-state instance has a witness in complex dimension three and realizes every prescribed overlap with the same family.",
+        "preparer": "site-publication-e83e3ccb8c25959992a1bec138a6768f6b3e0609",
+        "reviewer": "site-review-vuoQHnEEo-fXwQF5IwwH7gJ4TFyCBsPdXvjJV2lGyhA",
+        "source_sha256": "6c853a410ddfc37b75617d766287d0cf5da7c2c820798a7d28bada7e9eb7c256",
+        "target_digest": "30d0cf29f4ecdd3054767b275e6e864b4f83b36a0e8a0c05c81eb1e8b228f807"
+      },
       "source": {
         "authors": [
           "Ernesto F. Galvão",
@@ -35,7 +59,7 @@
         "revision": "e83e3ccb8c25959992a1bec138a6768f6b3e0609",
         "sha256": "6c853a410ddfc37b75617d766287d0cf5da7c2c820798a7d28bada7e9eb7c256"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "30d0cf29f4ecdd3054767b275e6e864b4f83b36a0e8a0c05c81eb1e8b228f807"
     }
   }
