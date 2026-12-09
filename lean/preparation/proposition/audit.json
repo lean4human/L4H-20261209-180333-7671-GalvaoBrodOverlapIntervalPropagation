@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Orthogonal unit vectors have overlap zero, and unit vectors on the same ray have overlap one.",
+      "clause": "squared-overlap",
+      "conclusion": "The real squared inner-product norm agrees with the pure-state specialization in Equation (1).",
+      "definitions": "The absolute value of the complex inner product is its complex norm, which Lean squares to give a real overlap.",
+      "dependencies": "The definition uses the complex inner product and real-valued norm from the imported Mathlib Euclidean space.",
+      "hypotheses": "Each state is represented by a unit vector in the common complex Euclidean space used by its realization.",
+      "nonvacuity": "The fixed witness realizes both zero and one-half among the prescribed overlaps of a single four-state family.",
+      "quantifiers": "The squared inner product formula applies to every prescribed ordered pair through the universally quantified realization constraints.",
+      "scope_and_credit": "Galvão and Brod give the pure-state formula in Section II, Equation (1), on page 1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The pair guard excludes the diagonal and both missing entries. A realizable array has equal entries in the two orientations of each prescribed pair.",
+      "clause": "prescribed-pairs",
+      "conclusion": "Every off-diagonal pair besides the designated pair is constrained by its array entry, with equality to the overlap of the chosen family.",
+      "definitions": "The pair exclusions use Finset equality, so the pair with labels i₀ and j₀ is the same in both orientations.",
+      "dependencies": "The constraints use Fin m to index the labelled family and depend on the squared-overlap definition.",
+      "hypotheses": "The target requires m≥3 and distinct missing labels. The realization requires unit norm for every label and every prescribed equality simultaneously.",
+      "nonvacuity": "With three labels and a missing pair, the third label is adjacent to both endpoints. The four-state witness satisfies all prescribed equalities.",
+      "quantifiers": "The target quantifies over natural m, two labels in Fin m and a real array, with a universal ordered-pair constraint within each realization.",
+      "scope_and_credit": "The paper models prescribed data as graph edges in Section II. The frozen target specializes to the complete graph with one deleted edge.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The formula includes zero radicands and the extreme overlap values zero and one.",
+      "clause": "three-state-upper",
+      "conclusion": "The expression is the upper endpoint r₊ for the third overlap in Equation (2).",
+      "definitions": "It adds the square roots of xy and (1−x)(1−y) before squaring their sum.",
+      "dependencies": "Lean uses Real.sqrt and real arithmetic, with nonnegative radicands on the domain induced by realizability.",
+      "hypotheses": "Every input used by the target comes from an overlap of two unit vectors, so x and y lie in [0,1].",
+      "nonvacuity": "Existence of a joint realization supplies a legitimate pair of inputs at every common neighbor.",
+      "quantifiers": "The function takes two real overlaps and is applied once for each common neighbor of the missing pair.",
+      "scope_and_credit": "This is the three-pure-state upper bound established by Galvão and Brod in Section II.A, Equation (2).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The strict test gives the zero branch at x+y=1, as does the displayed otherwise case of Equation (3).",
+      "clause": "three-state-lower",
+      "conclusion": "The function supplies the lower endpoint prescribed by Equation (3) for the third pure-state overlap.",
+      "definitions": "The positive-branch candidate is the square of the difference of the two square roots. The other branch is the real number zero.",
+      "dependencies": "The only operations in this formula are real arithmetic, Real.sqrt and the test on the sum of the two inputs.",
+      "hypotheses": "The argument applies on [0,1]² under realizability, with the nonzero branch selected by 1 < x+y.",
+      "nonvacuity": "The fixed counterexample uses the input pairs (1/2,1/2) and (1/2,0), each of which gives lower endpoint zero.",
+      "quantifiers": "Each common neighbor supplies one pair of real inputs, and the same case split is evaluated for every such pair.",
+      "scope_and_credit": "Galvão and Brod prove this unrestricted-dimension pure-state lower bound in Section II.A and conclude the same split in Appendix A.1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The unit-vector requirement precludes dimension zero. Every feasible value lies between zero and one by Cauchy–Schwarz.",
+      "clause": "feasible-values",
+      "conclusion": "The resulting set is exactly the collection of possible overlaps of the designated pair under all the given constraints.",
+      "definitions": "Membership in F requires equality to the missing pair's squared overlap within a joint realization of the fixed array.",
+      "dependencies": "The set definition uses galvaoBrodRealizes and galvaoBrodOverlap, with a space EuclideanSpace ℂ (Fin n) for each n.",
+      "hypotheses": "The vector family must realize every prescribed ordered pair and consist entirely of unit vectors.",
+      "nonvacuity": "The original assumptions require at least one realization. The target imposes Nonempty on this same feasible set.",
+      "quantifiers": "For each candidate real value t, both one common finite dimension and one vector family are existentially quantified.",
+      "scope_and_credit": "Section II asks for values consistent with known overlaps. The frozen target ranges over all common finite dimensions for each family.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A single common neighbor at m=3 leaves that one triple bound as the maximum. Equal lower endpoints also give a well-defined maximum.",
+      "clause": "intersection-lower",
+      "conclusion": "Taking a maximum is the correct lower-endpoint operation for intersecting all the closed intervals.",
+      "definitions": "The largest lower endpoint is the supremum of the finite set of lower bounds supplied by the eligible triples.",
+      "dependencies": "The lower-endpoint set uses galvaoBrodLower, which encodes the piecewise rule from the paper.",
+      "hypotheses": "Both inputs r k i₀ and r k j₀ are prescribed because there is exactly one missing unordered pair.",
+      "nonvacuity": "Distinct missing labels and m≥3 ensure the neighbor set contains a label. The realizability hypothesis provides a value in the intervals.",
+      "quantifiers": "The set contains one lower endpoint for every k in Fin m distinct from both missing labels.",
+      "scope_and_credit": "The common-neighbor intersection is described across pages 2 and 3 of Section II.B. Its inputs here are exact measured values.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A single common neighbor gives its own upper endpoint, and ties among upper endpoints leave the minimum well-defined.",
+      "clause": "intersection-upper",
+      "conclusion": "Taking a minimum is the correct upper-endpoint operation for intersecting all the closed intervals.",
+      "definitions": "The smallest upper endpoint is the infimum of the finite set of upper bounds supplied by the eligible triples.",
+      "dependencies": "The upper-endpoint set uses galvaoBrodUpper, which encodes the upper bound from Equation (2).",
+      "hypotheses": "The prescribed data cover the two incident overlaps of every eligible triple through the missing pair.",
+      "nonvacuity": "At least one eligible common neighbor exists, and a consistent state family yields a value lying in all its triple intervals.",
+      "quantifiers": "The set contains one upper endpoint for every k in Fin m distinct from both missing labels.",
+      "scope_and_credit": "Section II.B credits Galvão and Brod with the interval procedure, including revisiting a previously inferred edge.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The guards give a finite nonempty set of neighbor inputs and a nonempty bounded feasible set, so the stated real extrema are meaningful.",
+      "clause": "universal-tightness",
+      "conclusion": "The positive target conjoins equality of the lower endpoint with sInf F and equality of the upper endpoint with sSup F.",
+      "definitions": "The two equalities compare the procedure's endpoints to the infimum and supremum of the same joint-feasibility set.",
+      "dependencies": "The target depends on galvaoBrodFeasible, galvaoBrodProcLower and galvaoBrodProcUpper. The disproof uses the fixed upstream result after unfolding those definitions.",
+      "hypotheses": "The target requires 3 ≤ m, distinct missing labels and Nonempty feasibility, which witnesses a consistent family in a finite complex dimension.",
+      "nonvacuity": "The four-state realization supplies a concrete instance of the guards, and the inequality 0 < 1/4 at its lower endpoint refutes the universal conjunction.",
+      "quantifiers": "The quantification is universal over m, both missing labels and the complete real array of given data, subject to the three stated guards.",
+      "scope_and_credit": "The optimality question is due to Galvão and Brod. TrureTuring supplies the refutation for the one-missing-pair case used to test universal optimality.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "ee92792d6f64acdeaceff5ec2a9983daaf3f5aa7acb7a26c69b58c2f12a89c9f",
+  "repository": "lean4human/L4H-20261209-180333-7671-GalvaoBrodOverlapIntervalPropagation",
+  "reviewer_operation": "site-review-vuoQHnEEo-fXwQF5IwwH7gJ4TFyCBsPdXvjJV2lGyhA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The anchored clauses cover the squared pure-state overlap, the labelled and prescribed data, both three-state bounds, the set of jointly feasible values over all finite dimensions, both interval-intersection endpoints and the full universal conjunction with its realizability guard. The manuscript's restriction to one missing unordered pair specifies a case of Section II.B of arXiv:1902.11039v3. On that graph the only inferred edge has the same prescribed inputs on every visit, so the fixed counterexample to the specialized conjunction answers the source's universal optimality question negatively.",
+  "source_digest": "6c853a410ddfc37b75617d766287d0cf5da7c2c820798a7d28bada7e9eb7c256",
+  "target_id": "proposition"
+}

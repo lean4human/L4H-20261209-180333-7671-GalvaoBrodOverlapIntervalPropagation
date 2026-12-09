@@ -1,0 +1,118 @@
+{
+  "clauses": [
+    {
+      "excerpt": "$r_{ij}=|\\langle\\psi_i,\\psi_j\\rangle|^2$",
+      "id": "squared-overlap",
+      "lean_fragment": "‖inner ℂ u v‖ ^ 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "There are $m\\ge 3$ labelled pure states and the unknown unordered pair $\\{i_0,j_0\\}$ has $i_0\\ne j_0$. For every ordered pair $i\\ne j$ with $\\{i,j\\}\\ne\\{i_0,j_0\\}$, the real array $(r_{ij})$ prescribes $r_{ij}=|\\langle\\psi_i,\\psi_j\\rangle|^2$. The diagonal and both entries of the unknown pair are ignored.",
+      "id": "prescribed-pairs",
+      "lean_fragment": "  (∀ k, ‖ψ k‖ = 1) ∧ ∀ i j, i ≠ j →\n    ({i, j} : Finset (Fin m)) ≠ {i₀, j₀} → galvaoBrodOverlap (ψ i) (ψ j) = r i j",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Given two overlaps $x$ and $y$ with a common pure state, the three-state bounds for the third overlap have endpoints\n$$U(x,y)=\\bigl(\\sqrt{xy}+\\sqrt{(1-x)(1-y)}\\bigr)^2,$$",
+      "id": "three-state-upper",
+      "lean_fragment": "(Real.sqrt (x * y) + Real.sqrt ((1 - x) * (1 - y))) ^ 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$L(x,y)=\\begin{cases}\n\\bigl(\\sqrt{xy}-\\sqrt{(1-x)(1-y)}\\bigr)^2 & \\text{if } x+y>1,\\\\\n0 & \\text{if } x+y\\le 1.\n\\end{cases}$$",
+      "id": "three-state-lower",
+      "lean_fragment": "if 1 < x + y then (Real.sqrt (x * y) - Real.sqrt ((1 - x) * (1 - y))) ^ 2 else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $F$ for the set of values of $|\\langle\\psi_{i_0},\\psi_{j_0}\\rangle|^2$ over all simultaneous realizations of the given data.",
+      "id": "feasible-values",
+      "lean_fragment": "  {t | ∃ (n : ℕ) (ψ : Fin m → EuclideanSpace ℂ (Fin n)),\n    galvaoBrodRealizes i₀ j₀ r ψ ∧ t = galvaoBrodOverlap (ψ i₀) (ψ j₀)}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Applying the three-state bounds through each common neighbor and taking their intersection gives endpoints\n$$\\ell=\\max_{k\\notin\\{i_0,j_0\\}} L(r_{ki_0},r_{kj_0}),\\qquad\nu=\\min_{k\\notin\\{i_0,j_0\\}} U(r_{ki_0},r_{kj_0}).$$",
+      "id": "intersection-lower",
+      "lean_fragment": "sSup {t | ∃ k : Fin m, k ≠ i₀ ∧ k ≠ j₀ ∧ t = galvaoBrodLower (r k i₀) (r k j₀)}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Applying the three-state bounds through each common neighbor and taking their intersection gives endpoints\n$$\\ell=\\max_{k\\notin\\{i_0,j_0\\}} L(r_{ki_0},r_{kj_0}),\\qquad\nu=\\min_{k\\notin\\{i_0,j_0\\}} U(r_{ki_0},r_{kj_0}).$$",
+      "id": "intersection-upper",
+      "lean_fragment": "sInf {t | ∃ k : Fin m, k ≠ i₀ ∧ k ≠ j₀ ∧ t = galvaoBrodUpper (r k i₀) (r k j₀)}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every realizable instance with exactly one unknown pair, do both $\\ell=\\inf F$ and $u=\\sup F$ hold?",
+      "id": "universal-tightness",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (m : ℕ) (i₀ j₀ : Fin m) (r : Fin m → Fin m → ℝ), 3 ≤ m → i₀ ≠ j₀ →\n    (galvaoBrodFeasible m i₀ j₀ r).Nonempty →\n    galvaoBrodProcLower m i₀ j₀ r = sInf (galvaoBrodFeasible m i₀ j₀ r) ∧\n      galvaoBrodProcUpper m i₀ j₀ r = sSup (galvaoBrodFeasible m i₀ j₀ r)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-e83e3ccb8c25959992a1bec138a6768f6b3e0609",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition asks whether both endpoints of that intersection are tight for every realizable instance with exactly one missing pair. With that input graph, revisiting the only inferred edge uses the same prescribed overlaps. The fixed TrureTuring declaration refutes the proposition via the lower endpoint.",
+      "credit": "Ernesto F. Galvão and Daniel J. Brod established the tight three-pure-state bounds in Section II.A and Appendix A. They posed the optimality question in Section II.B. The cited TrureTuring declaration supplies the formal refutation in the one-missing-pair case.",
+      "motivation": "Tight endpoints would identify the strongest bounds on an unmeasured pure-state overlap allowed by all the measured data. Intersecting bounds from individual triples uses measurements through each common neighbor.",
+      "statement": "Given two overlaps $x$ and $y$ with a common pure state, the three-state bounds for the third overlap have endpoints\n$$U(x,y)=\\bigl(\\sqrt{xy}+\\sqrt{(1-x)(1-y)}\\bigr)^2,$$\n$$L(x,y)=\\begin{cases}\n\\bigl(\\sqrt{xy}-\\sqrt{(1-x)(1-y)}\\bigr)^2 & \\text{if } x+y>1,\\\\\n0 & \\text{if } x+y\\le 1.\n\\end{cases}$$\n\nLabel the states by $0,\\ldots,m-1$ and let $r_{ij}$ denote the given overlap for a prescribed pair. Write $F$ for the set of values of $|\\langle\\psi_{i_0},\\psi_{j_0}\\rangle|^2$ over all simultaneous realizations of the given data. Applying the three-state bounds through each common neighbor and taking their intersection gives endpoints\n$$\\ell=\\max_{k\\notin\\{i_0,j_0\\}} L(r_{ki_0},r_{kj_0}),\\qquad\nu=\\min_{k\\notin\\{i_0,j_0\\}} U(r_{ki_0},r_{kj_0}).$$\n\nFor every realizable instance with exactly one unknown pair, do both $\\ell=\\inf F$ and $u=\\sup F$ hold?",
+      "title": "Galvão–Brod interval propagation optimality with one unknown pure-state overlap"
+    },
+    "zh": {
+      "contribution": "冻结命题问恰缺一个无序对时，该交集的两个端点是否对每组可实现的数据都紧。重访唯一推断出的边仍使用相同的已知重叠。固定 TrureTuring 声明通过下端点严格偏低否证该命题。",
+      "credit": "Ernesto F. Galvão 与 Daniel J. Brod 在第 II.A 节和附录 A 给出三纯态的紧界，在第 II.B 节提出传播最优性问题。恰缺一对时的形式化否证归于所引 TrureTuring 声明。",
+      "motivation": "未知纯态重叠的紧端点给出全部已测数据允许的最强上下界。逐个公共邻点应用三态界再取交集，是论文提出的推断步骤。",
+      "statement": "给定两个与同一个纯态的重叠 $x$ 和 $y$，三态界给出的第三个重叠的区间端点为\n$$U(x,y)=\\bigl(\\sqrt{xy}+\\sqrt{(1-x)(1-y)}\\bigr)^2,$$\n$$L(x,y)=\\begin{cases}\n\\bigl(\\sqrt{xy}-\\sqrt{(1-x)(1-y)}\\bigr)^2 & \\text{若 } x+y>1,\\\\\n0 & \\text{若 } x+y\\le 1.\n\\end{cases}$$\n\n用 $0,\\ldots,m-1$ 标记各态，并用 $r_{ij}$ 表示给定的重叠。令 $F$ 为在同一族态同时实现所有给定数据时，未知重叠 $|\\langle\\psi_{i_0},\\psi_{j_0}\\rangle|^2$ 的所有可能取值组成的集合。对每个公共邻点应用三态界，再将各区间取交集，得到端点\n$$\\ell=\\max_{k\\notin\\{i_0,j_0\\}} L(r_{ki_0},r_{kj_0}),\\qquad\nu=\\min_{k\\notin\\{i_0,j_0\\}} U(r_{ki_0},r_{kj_0}).$$\n\n对于每个恰有一对重叠未知且数据可实现的实例，$\\ell=\\inf F$ 与 $u=\\sup F$ 是否同时成立？",
+      "title": "Galvão–Brod 单个未知纯态重叠的区间传播最优性问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-180333-7671-GalvaoBrodOverlapIntervalPropagation",
+  "review_scope": {
+    "boundary_cases": "At x+y=1 the lower definition returns zero, as prescribed by Equation (3). When m=3 there is a single common neighbor. Index distinctness and m≥3 give a nonempty finite neighbor set, and unit norms bound every feasible overlap in [0,1].",
+    "correspondence": {
+      "conclusion": "The target asserts for every such array that the largest triple lower endpoint equals the infimum of feasible overlaps and the smallest triple upper endpoint equals the supremum.",
+      "correspondence": "Fin m indexes labels. Finset equality excludes both orientations of the missing pair. Unit vectors and their squared inner-product norms model pure states and overlaps. The Lean definitions use sSup and sInf in the directions required by the interval intersection and the two exact endpoints.",
+      "definitions": "Equation (1) defines squared pure-state overlaps. Equations (2) and (3) give the three-state endpoints. The frozen text defines the feasible values by simultaneous realization and takes an intersection over all common neighbors.",
+      "hypotheses": "There are at least three labelled pure states. All distinct pairs except the one missing unordered pair have prescribed overlaps. At least one family of unit vectors in a common finite complex dimension realizes the given array.",
+      "reviewer": "site-review-vuoQHnEEo-fXwQF5IwwH7gJ4TFyCBsPdXvjJV2lGyhA",
+      "scope": "The frozen target concerns a connected graph with exactly one missing pair. All inputs to its sole inference are prescribed, so revisiting that edge produces the same interval. A failure in this subcase refutes universal optimality of the paper's procedure.",
+      "source_statement": "Section II.B, page 3 of arXiv:1902.11039v3 asks whether its interval propagation procedure is optimal. The frozen README formulates the case with exactly one unknown unordered pair."
+    },
+    "dependencies": "The frozen target imports Mathlib's PiL2 definitions. It states the endpoint claim directly. The proposed disproof imports Target and the fixed TrureTuring module, whose result has the negation of the same proposition after unfolding the corresponding definitions.",
+    "domains": "The array and overlaps are real, and the simultaneous realizations range over common finite complex Euclidean spaces with dimension varying across realizations. A finite family from any Hilbert space lies in its finite-dimensional span, which preserves its inner products.",
+    "nonvacuity": "The proposition expressly requires a feasible value. The fixed upstream four-state instance has a witness in complex dimension three and realizes every prescribed overlap with the same family.",
+    "preparer": "site-publication-e83e3ccb8c25959992a1bec138a6768f6b3e0609",
+    "reviewer": "site-review-vuoQHnEEo-fXwQF5IwwH7gJ4TFyCBsPdXvjJV2lGyhA",
+    "source_sha256": "6c853a410ddfc37b75617d766287d0cf5da7c2c820798a7d28bada7e9eb7c256",
+    "target_digest": "30d0cf29f4ecdd3054767b275e6e864b4f83b36a0e8a0c05c81eb1e8b228f807"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Ernesto F. Galvão",
+      "Daniel J. Brod"
+    ],
+    "locator": "§II.B, printed and PDF p. 3, paragraph beginning “After obtaining a complete graph” and asking “whether this procedure is optimal”. The target takes the case of exactly one missing edge.",
+    "path": "README.md",
+    "prior_credit": "Galvão and Brod proved the tight three-state bounds and asked about propagation optimality on general connected graphs. The cited TrureTuring declaration refutes universal tightness in the one-missing-edge case using realizable four-state data.",
+    "revision": "e83e3ccb8c25959992a1bec138a6768f6b3e0609",
+    "sha256": "6c853a410ddfc37b75617d766287d0cf5da7c2c820798a7d28bada7e9eb7c256"
+  },
+  "source_digest": "6c853a410ddfc37b75617d766287d0cf5da7c2c820798a7d28bada7e9eb7c256",
+  "sources": {
+    "README.md": {
+      "sha256": "6c853a410ddfc37b75617d766287d0cf5da7c2c820798a7d28bada7e9eb7c256"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.InnerProductSpace.PiL2\n\nopen scoped InnerProductSpace\n\n/-- The three-state upper bound from Eq. (2). -/\nnoncomputable def galvaoBrodUpper (x y : ℝ) : ℝ :=\n  (Real.sqrt (x * y) + Real.sqrt ((1 - x) * (1 - y))) ^ 2\n\n/-- The three-state lower bound from Eq. (3). -/\nnoncomputable def galvaoBrodLower (x y : ℝ) : ℝ :=\n  if 1 < x + y then (Real.sqrt (x * y) - Real.sqrt ((1 - x) * (1 - y))) ^ 2 else 0\n\n/-- The squared overlap of two pure-state vectors. -/\nnoncomputable def galvaoBrodOverlap {n : ℕ} (u v : EuclideanSpace ℂ (Fin n)) : ℝ :=\n  ‖inner ℂ u v‖ ^ 2\n\n/-- A single family of unit vectors realizes all prescribed pairs. -/\ndef galvaoBrodRealizes {n m : ℕ} (i₀ j₀ : Fin m) (r : Fin m → Fin m → ℝ)\n    (ψ : Fin m → EuclideanSpace ℂ (Fin n)) : Prop :=\n  (∀ k, ‖ψ k‖ = 1) ∧ ∀ i j, i ≠ j →\n    ({i, j} : Finset (Fin m)) ≠ {i₀, j₀} → galvaoBrodOverlap (ψ i) (ψ j) = r i j\n\n/-- Feasible overlaps for the missing pair across all finite complex dimensions. -/\nnoncomputable def galvaoBrodFeasible (m : ℕ) (i₀ j₀ : Fin m) (r : Fin m → Fin m → ℝ) : Set ℝ :=\n  {t | ∃ (n : ℕ) (ψ : Fin m → EuclideanSpace ℂ (Fin n)),\n    galvaoBrodRealizes i₀ j₀ r ψ ∧ t = galvaoBrodOverlap (ψ i₀) (ψ j₀)}\n\n/-- Lower endpoint of the common-neighbor interval intersection. -/\nnoncomputable def galvaoBrodProcLower (m : ℕ) (i₀ j₀ : Fin m) (r : Fin m → Fin m → ℝ) : ℝ :=\n  sSup {t | ∃ k : Fin m, k ≠ i₀ ∧ k ≠ j₀ ∧ t = galvaoBrodLower (r k i₀) (r k j₀)}\n\n/-- Upper endpoint of the common-neighbor interval intersection. -/\nnoncomputable def galvaoBrodProcUpper (m : ℕ) (i₀ j₀ : Fin m) (r : Fin m → Fin m → ℝ) : ℝ :=\n  sInf {t | ∃ k : Fin m, k ≠ i₀ ∧ k ≠ j₀ ∧ t = galvaoBrodUpper (r k i₀) (r k j₀)}\n\n/-- Are both endpoints tight for every realizable instance with exactly one unknown pair? -/\ndef wishpool_target_prop : Prop :=\n  ∀ (m : ℕ) (i₀ j₀ : Fin m) (r : Fin m → Fin m → ℝ), 3 ≤ m → i₀ ≠ j₀ →\n    (galvaoBrodFeasible m i₀ j₀ r).Nonempty →\n    galvaoBrodProcLower m i₀ j₀ r = sInf (galvaoBrodFeasible m i₀ j₀ r) ∧\n      galvaoBrodProcUpper m i₀ j₀ r = sSup (galvaoBrodFeasible m i₀ j₀ r)\n",
+    "state": "preparing",
+    "target_digest": "30d0cf29f4ecdd3054767b275e6e864b4f83b36a0e8a0c05c81eb1e8b228f807"
+  },
+  "target_id": "proposition"
+}
