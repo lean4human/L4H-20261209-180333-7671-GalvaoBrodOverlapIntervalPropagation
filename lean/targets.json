@@ -9,5 +9,34 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-180333-7671-GalvaoBrodOverlapIntervalPropagation",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Given two overlaps $x$ and $y$ with a common pure state, the three-state bounds for the third overlap have endpoints\n$$U(x,y)=\\bigl(\\sqrt{xy}+\\sqrt{(1-x)(1-y)}\\bigr)^2,$$\n$$L(x,y)=\\begin{cases}\n\\bigl(\\sqrt{xy}-\\sqrt{(1-x)(1-y)}\\bigr)^2 & \\text{if } x+y>1,\\\\\n0 & \\text{if } x+y\\le 1.\n\\end{cases}$$\n\nLabel the states by $0,\\ldots,m-1$ and let $r_{ij}$ denote the given overlap for a prescribed pair. Write $F$ for the set of values of $|\\langle\\psi_{i_0},\\psi_{j_0}\\rangle|^2$ over all simultaneous realizations of the given data. Applying the three-state bounds through each common neighbor and taking their intersection gives endpoints\n$$\\ell=\\max_{k\\notin\\{i_0,j_0\\}} L(r_{ki_0},r_{kj_0}),\\qquad\nu=\\min_{k\\notin\\{i_0,j_0\\}} U(r_{ki_0},r_{kj_0}).$$\n\nFor every realizable instance with exactly one unknown pair, do both $\\ell=\\inf F$ and $u=\\sup F$ hold?",
+          "title": "Galvão–Brod interval propagation optimality with one unknown pure-state overlap",
+          "value": "Tight endpoints would give the strongest bounds on the missing overlap permitted by all the measured data. The question tests whether intersecting bounds from individual triples captures the constraints imposed by realizing all the given overlaps in one family of states."
+        },
+        "zh": {
+          "statement": "给定两个与同一个纯态的重叠 $x$ 和 $y$，三态界给出的第三个重叠的区间端点为\n$$U(x,y)=\\bigl(\\sqrt{xy}+\\sqrt{(1-x)(1-y)}\\bigr)^2,$$\n$$L(x,y)=\\begin{cases}\n\\bigl(\\sqrt{xy}-\\sqrt{(1-x)(1-y)}\\bigr)^2 & \\text{若 } x+y>1,\\\\\n0 & \\text{若 } x+y\\le 1.\n\\end{cases}$$\n\n用 $0,\\ldots,m-1$ 标记各态，并用 $r_{ij}$ 表示给定的重叠。令 $F$ 为在同一族态同时实现所有给定数据时，未知重叠 $|\\langle\\psi_{i_0},\\psi_{j_0}\\rangle|^2$ 的所有可能取值组成的集合。对每个公共邻点应用三态界，再将各区间取交集，得到端点\n$$\\ell=\\max_{k\\notin\\{i_0,j_0\\}} L(r_{ki_0},r_{kj_0}),\\qquad\nu=\\min_{k\\notin\\{i_0,j_0\\}} U(r_{ki_0},r_{kj_0}).$$\n\n对于每个恰有一对重叠未知且数据可实现的实例，$\\ell=\\inf F$ 与 $u=\\sup F$ 是否同时成立？",
+          "title": "Galvão–Brod 单个未知纯态重叠的区间传播最优性问题",
+          "value": "紧端点给出所有测量数据共同允许的未知重叠的最强上下界。这个问题检验逐个三元组计算区间再取交集，能否纳入由同一族态实现全部给定重叠时的约束。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Ernesto F. Galvão",
+          "Daniel J. Brod"
+        ],
+        "locator": "§II.B, printed and PDF p. 3, paragraph beginning “After obtaining a complete graph” and asking “whether this procedure is optimal”. The target takes the case of exactly one missing edge.",
+        "path": "README.md",
+        "prior_credit": "Galvão and Brod proved the tight three-state bounds and asked about propagation optimality on general connected graphs. The cited TrureTuring declaration refutes universal tightness in the one-missing-edge case using realizable four-state data.",
+        "revision": "e83e3ccb8c25959992a1bec138a6768f6b3e0609",
+        "sha256": "6c853a410ddfc37b75617d766287d0cf5da7c2c820798a7d28bada7e9eb7c256"
+      },
+      "state": "preparing",
+      "target_digest": "30d0cf29f4ecdd3054767b275e6e864b4f83b36a0e8a0c05c81eb1e8b228f807"
+    }
+  }
 }
